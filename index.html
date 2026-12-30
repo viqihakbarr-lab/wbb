@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Racket Rumble</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,700;1,600;1,700&display=swap">
+<style>
+body{margin:0;overflow:hidden;font:700 italic 16px system-ui;color:#fff;touch-action:none;user-select:none}canvas{display:block}
+.a{position:fixed}
+#sc{top:8px;left:50%;transform:translateX(-50%);width:min(220px,52vw);height:auto;font-family:'Roboto Condensed','Arial Narrow',Arial,sans-serif;font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.n{top:12px;padding:8px 18px;border-radius:30px;background:#2b2a66cc}
+#bar{display:none;width:3px;height:22px;margin:-12px 0 0 -2.5px;opacity:.7;background:#2e3a5266;border:1px solid #9fb0c873;border-radius:3px;pointer-events:none}
+#fill{position:absolute;inset:0;border-radius:2px;background:#4cc3ff;clip-path:inset(100% 0 0 0)}#bar svg{position:absolute;left:-3.5px;bottom:-8px;width:10px;height:13px;overflow:visible}
+/* tanda charge penuh: hentakan kecil + cincin + percikan sekali, lalu glow tipis berdenyut */
+#bar.max{animation:pop .22s ease-out,aura .25s ease-in-out .22s infinite alternate,vanish .36s cubic-bezier(.5,0,.8,.4) .45s forwards}
+#burst{position:absolute;left:50%;top:0;width:0;height:0}#burst i,#burst b{position:absolute;opacity:0}
+#burst b{left:-9px;top:-9px;width:16px;height:16px;border:1px solid #ffd2a8;border-radius:50%}
+#burst i{left:-.75px;top:-2.5px;width:1.5px;height:5px;border-radius:2px;background:#fff1d6;box-shadow:0 0 4px #ff7a3c}
+.max #burst b{animation:ring .28s ease-out}.max #burst i{animation:spark .28s ease-out}
+/* setelah jeda singkat: kilat sebentar, lalu melesat ke atas, menipis, dan hilang */
+@keyframes vanish{35%{opacity:.85;transform:scale(1.5,.85);filter:brightness(1.6)}to{opacity:0;transform:translateY(-16px) scale(.15,1.8);filter:brightness(2) blur(2px)}}
+@keyframes pop{40%{transform:scale(1.7,1.18)}}
+@keyframes aura{from{box-shadow:0 0 3px 0 #ff5a4466}to{box-shadow:0 0 8px 2px #ff7a3c99}}
+@keyframes ring{from{opacity:.9;transform:scale(.3)}to{opacity:0;transform:scale(1.5)}}
+@keyframes spark{from{opacity:1;transform:rotate(var(--a)) translateY(-4px)}to{opacity:0;transform:rotate(var(--a)) translateY(-14px) scaleY(.4)}}
+#msg{display:none}
+.t{display:none;width:76px;height:76px;border-radius:50%;background:#2b2a66aa;border:2px solid #9fe8ff;place-items:center;touch-action:none}
+.touch .t{display:grid}#joy{left:24px;bottom:30px;width:130px;height:130px}#knob{width:54px;height:54px;border-radius:50%;background:#fff9}
+</style>
+<svg id="sc" class="a" viewBox="30 14 426 60" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3471d4"/><stop offset="1" stop-color="#2657b4"/></linearGradient><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4f9c4c"/><stop offset="1" stop-color="#3a7d3b"/></linearGradient><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2e417a"/><stop offset="1" stop-color="#243260"/></linearGradient></defs>
+<g opacity=".5"><path d="M159 17H329L305 71H184Z" fill="url(#gm)"/>
+<path d="M33 17H147L172 71H58Z" fill="url(#gb)"/><path d="M147 17H159L184 71H172Z" fill="#4fc6f7"/>
+<path d="M341 17H453L429 71H317Z" fill="url(#gg)"/><path d="M329 17H341L317 71H305Z" fill="#93e86c"/></g>
+<g fill="#fff" text-anchor="middle" font-size="36"><text id="s0" x="102" y="57">0</text><text id="tm" x="244" y="55" font-size="31">00:00</text><text id="s1" x="382" y="57">0</text></g></svg>
+
+<div id="bar" class="a"><div id="fill"></div><div id="burst"><b></b><i style="--a:-100deg"></i><i style="--a:-60deg"></i><i style="--a:-20deg"></i><i style="--a:20deg"></i><i style="--a:60deg"></i><i style="--a:100deg"></i></div><svg viewBox="0 0 14 18"><path d="M9 1 2 10h4l-2 7 8-10H8z" fill="#fff" stroke="#8796b0" stroke-opacity=".75" stroke-width="1.6" stroke-linejoin="round" paint-order="stroke"/></svg></div><div id="msg" class="a">Memuat…</div>
+<div id="joy" class="a t"><div id="knob"></div></div>
+<div id="bS" class="a t" style="right:24px;bottom:30px;width:100px;height:100px">Smash</div>
+<div id="bT" class="a t" style="right:140px;bottom:30px">Set</div>
+<div id="bD" class="a t" style="right:140px;bottom:144px">Dive</div>
+<div id="bJ" class="a t" style="right:34px;bottom:144px">Jump</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="game.js"></script>
